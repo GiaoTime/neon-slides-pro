@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     如何做好一个 SKILL —— 乔布斯风格演示文稿
+     ============================================================ -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>如何做好一个 SKILL</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0A;
+    --bg-2:#121212;
+    --fg:#EDEDED;
+    --muted:#8A8A8A;
+    --orange:#F97316;
+    --orange-soft:rgba(249,115,22,.12);
+    --orange-line:rgba(249,115,22,.35);
+    --blue:#3B82F6;
+    --blue-soft:rgba(59,130,246,.12);
+    --blue-line:rgba(59,130,246,.35);
+    --card:#161616;
+    --card-line:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"Noto Sans SC","Space Grotesk",sans-serif;
+    overflow:hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(249,115,22,.08), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(59,130,246,.06), transparent 60%);
+  }
+  .deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:80px 100px;
+    opacity:0;transform:translateX(40px);
+    transition:opacity .5s ease,transform .5s ease;
+    pointer-events:none;
+  }
+  .slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+  .inner{width:100%;max-width:1200px}
+
+  /* tag */
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 18px;border-radius:999px;
+    background:var(--orange-soft);border:1px solid var(--orange-line);
+    font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:500;
+    letter-spacing:.15em;color:var(--orange);
+  }
+  .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+
+  h1{
+    font-size:56px;font-weight:900;line-height:1.1;margin:24px 0 18px;
+    letter-spacing:-.01em;
+  }
+  h1 .accent-o{background:linear-gradient(135deg,#FB923C,#F97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 .accent-b{background:linear-gradient(135deg,#60A5FA,#3B82F6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:16px;margin-bottom:48px}
+
+  /* steps */
+  .steps{display:flex;align-items:center;gap:18px;margin-bottom:44px;flex-wrap:wrap}
+  .step{
+    flex:1;min-width:160px;
+    padding:20px 22px;border-radius:12px;
+    background:var(--card);border:1px solid var(--card-line);
+    position:relative;
+  }
+  .step.o{border-color:var(--orange-line);background:linear-gradient(180deg,rgba(249,115,22,.08),transparent)}
+  .step.b{border-color:var(--blue-line);background:linear-gradient(180deg,rgba(59,130,246,.08),transparent)}
+  .step .label{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.2em;font-weight:700}
+  .step.o .label{color:var(--orange)}
+  .step.b .label{color:var(--blue)}
+  .step .title{font-size:22px;font-weight:700;margin:6px 0 4px}
+  .step .desc{font-size:12px;color:var(--muted)}
+  .arrow{color:var(--muted);font-size:20px;flex:0 0 auto}
+  .arrow.o{color:var(--orange)} .arrow.b{color:var(--blue)}
+
+  /* compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .cmp{padding:26px 28px;border-radius:12px;background:var(--card);border:1px solid var(--card-line)}
+  .cmp.old{border-color:rgba(255,255,255,.1)}
+  .cmp.new{border-color:var(--orange-line);background:linear-gradient(180deg,rgba(249,115,22,.05),transparent)}
+  .cmp h3{font-size:18px;margin-bottom:10px}
+  .cmp.new h3{color:var(--orange)}
+  .cmp p{font-size:13px;color:var(--muted);line-height:1.7}
+
+  /* slide 2 layers */
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .layer{
+    padding:28px;border-radius:14px;
+    background:var(--card);border:1px solid var(--card-line);
+    min-height:340px;display:flex;flex-direction:column;
+    position:relative;overflow:hidden;
+    transition:transform .3s ease,border-color .3s ease;
+  }
+  .layer:hover{transform:translateY(-4px)}
+  .layer.o{border-color:var(--orange-line)}
+  .layer.b{border-color:var(--blue-line)}
+  .layer.o:hover{box-shadow:0 20px 60px -20px rgba(249,115,22,.3)}
+  .layer.b:hover{box-shadow:0 20px 60px -20px rgba(59,130,246,.3)}
+  .icon{
+    width:44px;height:44px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--orange-soft);border:1px solid var(--orange-line);
+    font-size:20px;margin-bottom:18px;
+  }
+  .layer.b .icon{background:var(--blue-soft);border-color:var(--blue-line)}
+  .layer h3{font-size:22px;font-weight:700;margin-bottom:10px}
+  .layer.o h3{color:var(--orange)} .layer.b h3{color:var(--blue)}
+  .layer .meta{font-size:13px;color:var(--muted);line-height:1.7;flex:1}
+  .layer .foot{
+    margin-top:18px;padding:12px 14px;border-radius:8px;
+    font-size:12px;color:var(--muted);
+    background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.08);
+  }
+
+  /* 半屏图文 */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:32px}
+  .split.reverse{direction:rtl}
+  .split.reverse > *{direction:ltr}
+  .split .text h3{font-size:28px;font-weight:700;margin-bottom:14px}
+  .split .text h3.o{color:var(--orange)}
+  .split .text h3.b{color:var(--blue)}
+  .split .text p{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:12px}
+  .split .media{
+    position:relative;border-radius:14px;overflow:hidden;
+    border:1px solid var(--card-line);
+    background:var(--card);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.8);
+  }
+  .split .media img{display:block;width:100%;height:auto}
+  .split .media.o{border-color:var(--orange-line);box-shadow:0 30px 80px -30px rgba(249,115,22,.35)}
+  .split .media.b{border-color:var(--blue-line);box-shadow:0 30px 80px -30px rgba(59,130,246,.35)}
+  .split .caption{
+    position:absolute;bottom:0;left:0;right:0;
+    padding:14px 18px;font-size:12px;color:var(--muted);
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));
+  }
+
+  /* 章节过渡屏 */
+  .hero{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center}
+  .hero .bg{position:absolute;inset:0;z-index:0}
+  .hero .bg img{width:100%;height:100%;object-fit:cover;opacity:.25}
+  .hero .bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 70% 80% at 30% 50%, rgba(10,10,10,.4), rgba(10,10,10,.92) 80%),
+      linear-gradient(90deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.5) 50%,rgba(10,10,10,.9) 100%);
+  }
+  .hero .content{
+    position:relative;z-index:2;width:100%;padding:0 100px;
+    display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center;
+  }
+  .hero .numeral{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;
+    font-size:280px;line-height:.85;
+    color:transparent;
+    -webkit-text-stroke:2px var(--orange);
+    text-stroke:2px var(--orange);
+    letter-spacing:-.04em;
+    position:relative;
+    filter:drop-shadow(0 0 40px rgba(249,115,22,.35));
+  }
+  .hero .numeral::after{
+    content:attr(data-num);
+    position:absolute;inset:0;
+    color:var(--orange);opacity:.08;
+    -webkit-text-stroke:0;
+  }
+  .hero .chapter-meta{max-width:620px}
+  .hero .chapter-meta .part-label{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:12px;letter-spacing:.3em;font-weight:700;
+    color:var(--orange);margin-bottom:18px;display:block;
+  }
+  .hero .chapter-meta h1{
+    font-size:64px;font-weight:900;line-height:1.1;
+    letter-spacing:-.01em;margin:0 0 22px;
+  }
+  .hero .chapter-meta .long-divider{
+    width:120px;height:2px;background:var(--orange);margin-bottom:22px;
+    box-shadow:0 0 20px rgba(249,115,22,.6);
+  }
+  .hero .chapter-meta p{
+    color:var(--fg);opacity:.8;font-size:17px;line-height:1.7;
+  }
+
+  /* 切换进入时的数字动画 */
+  .slide.active .hero .numeral{animation:numeralIn .8s cubic-bezier(.2,.8,.2,1) both}
+  .slide.active .hero .chapter-meta{animation:metaIn .8s cubic-bezier(.2,.8,.2,1) .15s both}
+  @keyframes numeralIn{
+    0%{opacity:0;transform:scale(.7) translateX(-30px)}
+    100%{opacity:1;transform:scale(1) translateX(0)}
+  }
+  @keyframes metaIn{
+    0%{opacity:0;transform:translateX(30px)}
+    100%{opacity:1;transform:translateX(0)}
+  }
+
+  /* 封面屏 */
+  .cover{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .cover .bg{position:absolute;inset:0;z-index:0}
+  .cover .bg img{width:100%;height:100%;object-fit:cover;opacity:.35}
+  .cover .bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, transparent 0%, rgba(10,10,10,.7) 70%, rgba(10,10,10,.95) 100%),
+      linear-gradient(180deg,rgba(10,10,10,.6),rgba(10,10,10,.85));
+  }
+  .cover .center{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 40px}
+  .cover .center .tag{margin-bottom:28px}
+  .cover .center h1{
+    font-size:84px;font-weight:900;line-height:1.08;letter-spacing:-.02em;
+    margin:0 0 24px;
+    text-shadow:0 4px 40px rgba(0,0,0,.6);
+  }
+  .cover .divider{
+    width:60px;height:3px;background:var(--orange);margin:0 auto 24px;
+    box-shadow:0 0 20px rgba(249,115,22,.6);
+  }
+  .cover .center p{font-size:18px;color:var(--fg);opacity:.85;line-height:1.7;max-width:680px;margin:0 auto}
+  .cover .meta{
+    position:absolute;bottom:80px;left:50%;transform:translateX(-50%);
+    font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.25em;
+    color:var(--muted);text-transform:uppercase;z-index:2;
+  }
+
+  /* 清单网格 */
+  .list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+  .item{
+    padding:18px 22px;border-radius:10px;
+    background:var(--card);border:1px solid var(--card-line);
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .item .num{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;
+    color:var(--orange);font-size:20px;min-width:32px;
+  }
+  .item .txt{font-size:14px;color:var(--fg)}
+  .item .txt small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+
+  /* 代码块 */
+  .code{
+    background:#0D0D0D;border-left:3px solid var(--orange);
+    padding:22px 26px;border-radius:8px;
+    font-family:"JetBrains Mono",Menlo,monospace;font-size:13px;
+    color:#D4D4D4;line-height:1.7;overflow-x:auto;
+    margin-top:24px;
+  }
+  .code .k{color:var(--orange)}
+  .code .s{color:#86EFAC}
+  .code .c{color:#6B7280}
+
+  /* nav */
+  .nav{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:10}
+  .nav button{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--card);border:1px solid var(--card-line);
+    color:var(--fg);cursor:pointer;font-size:16px;
+    transition:all .2s;
+  }
+  .nav button:hover{border-color:var(--orange);color:var(--orange)}
+  .dots{display:flex;gap:8px;padding:0 12px}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;cursor:pointer}
+  .dot:hover{background:rgba(255,255,255,.5)}
+  .dot.active{background:var(--orange);width:24px;border-radius:4px}
+  .dot.active:hover{background:var(--orange)}
+
+  /* 进度条 */
+  .progress{width:160px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;cursor:pointer;margin:0 12px}
+  .progress-fill{height:100%;background:var(--orange);transition:width .4s ease;border-radius:2px}
+
+  /* 跳转面板 */
+  .jumper{
+    position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;z-index:100;
+  }
+  .jumper.show{display:flex}
+  .jumper-box{
+    background:var(--bg-2);border:1px solid var(--card-line);border-radius:16px;
+    padding:36px 40px;max-width:720px;width:90%;
+  }
+  .jumper-box h3{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.2em;color:var(--muted);margin-bottom:20px;text-transform:uppercase}
+  .jumper-input{
+    width:100%;background:var(--card);border:1px solid var(--card-line);
+    color:var(--fg);padding:14px 18px;border-radius:8px;font-size:16px;
+    font-family:"Space Grotesk",sans-serif;margin-bottom:24px;outline:none;
+  }
+  .jumper-input:focus{border-color:var(--orange)}
+  .jumper-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+  .jumper-cell{
+    aspect-ratio:1;border:1px solid var(--card-line);border-radius:6px;
+    background:var(--card);color:var(--muted);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:500;
+    transition:all .2s;
+  }
+  .jumper-cell:hover{border-color:var(--orange);color:var(--orange);transform:scale(1.08)}
+  .jumper-cell.active{border-color:var(--orange);background:var(--orange-soft);color:var(--orange)}
+  .jumper-hint{margin-top:20px;font-size:12px;color:var(--muted);text-align:center;font-family:"Space Grotesk",sans-serif}
+  .jumper-hint kbd{background:var(--card);padding:2px 8px;border-radius:4px;border:1px solid var(--card-line);font-size:11px}
+  .counter{font-family:"Space Grotesk",sans-serif;color:var(--muted);font-size:12px;letter-spacing:.1em;margin-left:8px}
+
+  /* ========== 打印样式 ========== */
+  @media print {
+    html, body {
+      overflow: visible !important;
+      height: auto !important;
+    }
+    .deck {
+      position: static !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    .slide {
+      position: relative !important;
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: auto !important;
+      page-break-after: always;
+      page-break-inside: avoid;
+      height: 100vh !important;
+      min-height: 100vh !important;
+      display: flex !important;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+    }
+    .nav, .jumper {
+      display: none !important;
+    }
+    /* 确保背景色打印 */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- Slide 0: 封面 -->
+  <section class="slide active">
+    <div class="cover">
+      <div class="bg"><img src="https://placehold.co/1920x1080/0A0A0A/1E3A8A?text=+" alt=""/></div>
+      <div class="center">
+        <span class="tag">SKILL CRAFTING</span>
+        <h1>如何做好一个<br/><span class="accent-o">SKILL</span></h1>
+        <div class="divider"></div>
+        <p>从平庸到卓越——打造让人惊艳的 AI 技能系统</p>
+      </div>
+      <div class="meta">Skill Design Masterclass · 2026</div>
+    </div>
+  </section>
+
+  <!-- Slide 1: 核心理念 -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">CORE CONCEPT</span>
+      <h1>SKILL 的本质是<span class="accent-o">经验封装</span></h1>
+      <p class="sub">好的 SKILL 不是功能的堆砌，而是可复用的智慧结晶</p>
+      <div class="steps">
+        <div class="step o"><div class="label">STEP 1</div><div class="title">场景</div><div class="desc">识别高频任务</div></div>
+        <div class="arrow o">→</div>
+        <div class="step b"><div class="label">STEP 2</div><div class="title">提炼</div><div class="desc">抽象通用模式</div></div>
+        <div class="arrow b">→</div>
+        <div class="step o"><div class="label">STEP 3</div><div class="title">封装</div><div class="desc">编写 SKILL 文档</div></div>
+        <div class="arrow o">→</div>
+        <div class="step b"><div class="label">STEP 4</div><div class="title">迭代</div><div class="desc">持续优化完善</div></div>
+      </div>
+      <div class="compare">
+        <div class="cmp old"><h3>差的 SKILL</h3><p>一次性脚本，用完即弃。没有文档，无法复用，每次都要重新理解逻辑。</p></div>
+        <div class="cmp new"><h3>好的 SKILL</h3><p>系统化封装，即调即用。清晰文档，稳定输出，越用越聪明。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2: 三层架构 -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">ARCHITECTURE</span>
+      <h1>SKILL 的<span class="accent-o">三层结构</span></h1>
+      <p class="sub">一个优秀的 SKILL 应该包含触发、执行、优化三个层面</p>
+      <div class="layers">
+        <div class="layer o">
+          <div class="icon">🎯</div>
+          <h3>触发层</h3>
+          <div class="meta">精准的触发词设计、清晰的描述、恰当的关键词覆盖。让用户自然而然想到你。</div>
+          <div class="foot">触发词是 SKILL 的入口，决定能否被正确调用</div>
+        </div>
+        <div class="layer b">
+          <div class="icon">⚙️</div>
+          <h3>执行层</h3>
+          <div class="meta">完整的执行逻辑、参数处理、错误兜底、边界情况处理。稳健可靠。</div>
+          <div class="foot">执行层是 SKILL 的躯干，决定任务能否完成</div>
+        </div>
+        <div class="layer o">
+          <div class="icon">🔄</div>
+          <h3>优化层</h3>
+          <div class="meta">反馈收集机制、版本迭代、经验沉淀、持续学习进化。</div>
+          <div class="foot">优化层是 SKILL 的灵魂，决定能否越用越好</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: 触发词设计 -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">TRIGGER DESIGN</span>
+      <h1>触发词设计的<span class="accent-o">黄金法则</span></h1>
+      <div class="split">
+        <div class="text">
+          <h3 class="o">让用户「脱口而出」</h3>
+          <p>触发词应该是用户描述需求时会自然使用的词汇，而不是技术术语。</p>
+          <p>覆盖同义词、变体、口语化表达。例如：「做个详情页」和「生成详情文案」都应该触发同一个 SKILL。</p>
+          <p>定期根据实际调用日志优化触发词，补充遗漏的表达。</p>
+        </div>
+        <div class="media o">
+          <pre class="code" style="margin:0;height:100%;display:flex;align-items:center;"><span class="c"># SKILL.md frontmatter 示例</span>
+---
+title: "产品详情页文案"
+description: "
+  当用户想要做详情页、生成详情文案、
+  爆款详情、电商文案、产品详情页时使用。
+  触发词：详情页、详情文案、爆款详情、
+  电商文案、产品详情页、做详情
+"
+---</pre>
+          <div class="caption">触发词示例：覆盖多种用户表达方式</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: 章节过渡 -->
+  <section class="slide">
+    <div class="hero">
+      <div class="bg"><img src="https://placehold.co/1920x1080/0A0A0A/F97316?text=+" alt=""/></div>
+      <div class="content">
+        <div class="numeral" data-num="02">02</div>
+        <div class="chapter-meta">
+          <span class="part-label">PART II · 实战篇</span>
+          <h1>从设计到<span class="accent-o">落地</span></h1>
+          <div class="long-divider"></div>
+          <p>理论讲完了，接下来进入实战环节——文档编写、测试验收、持续迭代。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: 文档编写 -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">DOCUMENTATION</span>
+      <h1>SKILL 文档的<span class="accent-o">核心要素</span></h1>
+      <div class="split reverse">
+        <div class="text">
+          <h3 class="b">清晰的结构胜过华丽的辞藻</h3>
+          <p><strong>何时使用：</strong>明确触发场景，避免误触发。</p>
+          <p><strong>使用步骤：</strong>一步步指引，降低使用门槛。</p>
+          <p><strong>硬性规则：</strong>优先级别最高，必须遵守的约束。</p>
+          <p><strong>常见错误：</strong>列出坑点，帮助用户避坑。</p>
+        </div>
+        <div class="media b">
+          <pre class="code" style="margin:0;height:100%;display:flex;align-items:center;font-size:11px;"><span class="c">## SKILL.md 标准结构</span>
+<span class="k">## 概述</span>
+<span class="k">## 何时用</span>
+<span class="k">## 何时不用</span>
+<span class="k">## 使用步骤</span>
+<span class="k">## 硬性规则</span> (⚠️ 优先级最高)
+<span class="k">## 视觉规范</span>
+<span class="k">## 组件库</span>
+<span class="k">## 常见错误</span>
+<span class="k">## 踩坑经验</span></pre>
+          <div class="caption">标准 SKILL 文档结构</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: 常见错误 -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">ANTI-PATTERNS</span>
+      <h1>SKILL 设计的<span class="accent-o">常见错误</span></h1>
+      <div class="list-grid">
+        <div class="item"><span class="num">01</span><div class="txt">触发词过于狭窄<small>只覆盖一种表达方式，用户换个说法就触发不了</small></div></div>
+        <div class="item"><span class="num">02</span><div class="txt">文档描述模糊<small>没有明确的使用边界，容易误触发或被滥用</small></div></div>
+        <div class="item"><span class="num">03</span><div class="txt">缺乏错误处理<small>只写正常流程，不考虑异常情况，用户一碰就崩</small></div></div>
+        <div class="item"><span class="num">04</span><div class="txt">不记录踩坑经验<small>同样的错误反复踩，无法持续进化</small></div></div>
+        <div class="item"><span class="num">05</span><div class="txt">规则优先级混乱<small>硬性规则和普通说明混在一起，执行时无法判断</small></div></div>
+        <div class="item"><span class="num">06</span><div class="txt">过度设计<small>为了展示技术而增加复杂度，反而降低可用性</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: 迭代优化 -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">ITERATION</span>
+      <h1>持续<span class="accent-o">迭代优化</span></h1>
+      <p class="sub">好的 SKILL 不是一次写成的，而是在使用中不断进化的</p>
+      <div class="steps">
+        <div class="step o"><div class="label">收集</div><div class="title">用户反馈</div><div class="desc">记录每次使用的问题</div></div>
+        <div class="arrow o">→</div>
+        <div class="step b"><div class="label">分析</div><div class="title">失败案例</div><div class="desc">找出根本原因</div></div>
+        <div class="arrow b">→</div>
+        <div class="step o"><div class="label">更新</div><div class="title">文档规则</div><div class="desc">补充约束条件</div></div>
+        <div class="arrow o">→</div>
+        <div class="step b"><div class="label">验证</div><div class="title">改进效果</div><div class="desc">测试边界情况</div></div>
+      </div>
+      <div class="compare">
+        <div class="cmp old"><h3>静态 SKILL</h3><p>写完后就不再改动，随着时间推移逐渐过时，用户抱怨越来越多。</p></div>
+        <div class="cmp new"><h3>进化 SKILL</h3><p>每次使用都是学习机会，不断积累踩坑经验，越用越智能。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: 检查清单 -->
+  <section class="slide">
+    <div class="inner">
+      <span class="tag">CHECKLIST</span>
+      <h1>发布前的<span class="accent-o">验收清单</span></h1>
+      <div class="list-grid">
+        <div class="item"><span class="num">✓</span><div class="txt">触发词覆盖<small>用 5 种不同方式测试，都能正确触发</small></div></div>
+        <div class="item"><span class="num">✓</span><div class="txt">边界测试<small>传入异常参数，验证错误处理是否优雅</small></div></div>
+        <div class="item"><span class="num">✓</span><div class="txt">文档完整<small>何时用、何时不用、使用步骤、常见错误都写了</small></div></div>
+        <div class="item"><span class="num">✓</span><div class="txt">规则清晰<small>硬性规则单独成节，优先级明确</small></div></div>
+        <div class="item"><span class="num">✓</span><div class="txt">经验记录<small>至少记录 3 条踩坑经验，帮助用户避坑</small></div></div>
+        <div class="item"><span class="num">✓</span><div class="txt">示例丰富<small>提供 2-3 个使用示例，降低上手门槛</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: 总结 -->
+  <section class="slide">
+    <div class="cover">
+      <div class="bg"><img src="https://placehold.co/1920x1080/0A0A0A/1E3A8A?text=+" alt=""/></div>
+      <div class="center">
+        <span class="tag">SUMMARY</span>
+        <h1>做好 SKILL 的<br/><span class="accent-o">三个心法</span></h1>
+        <div class="divider"></div>
+        <p style="font-size:20px;line-height:2;">
+          <strong>1.</strong> 以用户为中心设计触发词<br/>
+          <strong>2.</strong> 用清晰的结构降低认知负担<br/>
+          <strong>3.</strong> 持续迭代积累踩坑经验
+        </p>
+      </div>
+      <div class="meta">The End · Start Building</div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">←</button>
+  <div class="dots"></div>
+  <button id="next">→</button>
+  <span class="counter" id="counter">01 / 10</span>
+</div>
+
+<div class="jumper" id="jumper">
+  <div class="jumper-box">
+    <h3>Jump to slide</h3>
+    <input class="jumper-input" id="jumper-input" type="number" placeholder="输入页码后回车，如 8" autocomplete="off"/>
+    <div class="jumper-grid" id="jumper-grid"></div>
+    <div class="jumper-hint">按 <kbd>G</kbd> 呼出 · <kbd>Esc</kbd> 关闭 · <kbd>Home</kbd>/<kbd>End</kbd> 首尾页 · <kbd>←</kbd>/<kbd>→</kbd>/<kbd>Space</kbd> 翻页</div>
+  </div>
+</div>
+
+<script>
+  const slides=document.querySelectorAll('.slide');
+  const total=slides.length;
+  const dotsWrap=document.querySelector('.dots');
+  const counter=document.getElementById('counter');
+  const jumper=document.getElementById('jumper');
+  const jumperInput=document.getElementById('jumper-input');
+  const jumperGrid=document.getElementById('jumper-grid');
+  let i=0;
+
+  const manyMode=total>15;
+  if(manyMode){
+    dotsWrap.outerHTML='<div class="progress" id="progress"><div class="progress-fill" id="progress-fill"></div></div>';
+  }else{
+    dotsWrap.innerHTML='';
+    for(let x=0;x<total;x++){
+      const d=document.createElement('div');
+      d.className='dot'+(x===0?' active':'');
+      d.onclick=()=>go(x);
+      dotsWrap.appendChild(d);
+    }
+  }
+
+  for(let x=0;x<total;x++){
+    const c=document.createElement('div');
+    c.className='jumper-cell'+(x===0?' active':'');
+    c.textContent=String(x+1).padStart(2,'0');
+    c.onclick=()=>{go(x);closeJumper()};
+    jumperGrid.appendChild(c);
+  }
+
+  function go(n){
+    i=(n+total)%total;
+    slides.forEach((s,x)=>s.classList.toggle('active',x===i));
+    counter.textContent=String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+    if(manyMode){
+      document.getElementById('progress-fill').style.width=((i+1)/total*100)+'%';
+    }else{
+      document.querySelectorAll('.dot').forEach((d,x)=>d.classList.toggle('active',x===i));
+    }
+    document.querySelectorAll('.jumper-cell').forEach((c,x)=>c.classList.toggle('active',x===i));
+  }
+
+  if(manyMode){
+    document.getElementById('progress').onclick=e=>{
+      const r=e.currentTarget.getBoundingClientRect();
+      go(Math.floor((e.clientX-r.left)/r.width*total));
+    };
+  }
+
+  function openJumper(){jumper.classList.add('show');jumperInput.value='';setTimeout(()=>jumperInput.focus(),50)}
+  function closeJumper(){jumper.classList.remove('show')}
+  jumper.onclick=e=>{if(e.target===jumper)closeJumper()};
+  jumperInput.onkeydown=e=>{
+    if(e.key==='Enter'){
+      const n=parseInt(jumperInput.value,10);
+      if(n>=1&&n<=total){go(n-1);closeJumper()}
+    }
+    if(e.key==='Escape')closeJumper();
+  };
+
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.getElementById('next').onclick=()=>go(i+1);
+  document.addEventListener('keydown',e=>{
+    if(jumper.classList.contains('show'))return;
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(i+1)}
+    else if(e.key==='ArrowLeft')go(i-1);
+    else if(e.key==='Home')go(0);
+    else if(e.key==='End')go(total-1);
+    else if(e.key==='g'||e.key==='G')openJumper();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "name": "neon-slides-pro",
+  "version": "1.0.0",
+  "description": "专业的 HTML 幻灯片生成与高清 PDF 导出工具",
+  "main": "scripts/export-pdf.js",
+  "bin": {
+    "neon-slides-export": "./scripts/export-pdf.js"
+  },
+  "scripts": {
+    "export": "node scripts/export-pdf.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "slides",
+    "presentation",
+    "pdf",
+    "html",
+    "neon",
+    "ppt",
+    "export"
+  ],
+  "author": "Neon Slides Pro",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/neon-slides-pro.git"
+  }
+}

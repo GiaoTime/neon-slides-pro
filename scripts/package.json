@@ -1,0 +1,17 @@
+{
+  "name": "neon-slides-pro-exporter",
+  "version": "1.0.0",
+  "description": "HTML幻灯片导出为高清PDF",
+  "main": "export-pdf.js",
+  "scripts": {
+    "install-deps": "npm install && npx playwright install chromium",
+    "export": "node export-pdf.js"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
